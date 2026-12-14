@@ -56,6 +56,21 @@ export const NotRendered = {
     }
 };
 
+export const NarrowSpace = {
+    name: 'Narrow space (long text)',
+    args: {
+        label: 'Report',
+        value: 'Printable View Of This Requisition'
+    },
+    decorators: [
+        Story => (
+            <div style={{ width: 140 }}>
+                <Story />
+            </div>
+        )
+    ]
+};
+
 export const InternalLink = {
     name: 'Internal link (router)',
     args: {
