@@ -20,4 +20,23 @@ describe('When displaying link', () => {
 
         expect(screen.getByText('Link Value')).toHaveAttribute('href', '/to');
     });
+
+    test('should keep long text on one line', () => {
+        render(<LinkField to="/to" value="A long link value that would wrap" />);
+
+        expect(screen.getByText('A long link value that would wrap')).toHaveStyle({
+            whiteSpace: 'nowrap',
+            overflow: 'hidden',
+            textOverflow: 'ellipsis'
+        });
+    });
+
+    test('should keep long disabled text on one line', () => {
+        render(<LinkField to="/to" value="A long disabled value" disabled />);
+
+        expect(screen.getByText('A long disabled value')).toHaveStyle({
+            whiteSpace: 'nowrap',
+            textOverflow: 'ellipsis'
+        });
+    });
 });

@@ -24,7 +24,16 @@ const LinkValue = React.forwardRef(function LinkValue(
     },
     ref
 ) {
-    const sx = { display: 'block', font: 'inherit', lineHeight: 'inherit' };
+    // Keep the text on one line inside the box: in a narrow cell it ends in an ellipsis
+    // instead of wrapping out of the border.
+    const sx = {
+        display: 'block',
+        font: 'inherit',
+        lineHeight: 'inherit',
+        whiteSpace: 'nowrap',
+        overflow: 'hidden',
+        textOverflow: 'ellipsis'
+    };
 
     if (disabled) {
         return (
